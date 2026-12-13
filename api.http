@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:5000
+@bookId = PASTE_CREATED_BOOK_ID_HERE
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Create
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Introduction to Algorithms",
+  "author": "Thomas H. Cormen",
+  "isbn": "9780262046305",
+  "category": "Computer Science",
+  "publishedYear": 2022,
+  "totalCopies": 5,
+  "availableCopies": 5
+}
+
+### Read all
+GET {{baseUrl}}/api/books
+
+### Filter available
+GET {{baseUrl}}/api/books?available=true
+
+### Read one
+GET {{baseUrl}}/api/books/{{bookId}}
+
+### Update
+PATCH {{baseUrl}}/api/books/{{bookId}}
+Content-Type: application/json
+
+{ "availableCopies": 4 }
+
+### Delete
+DELETE {{baseUrl}}/api/books/{{bookId}}
